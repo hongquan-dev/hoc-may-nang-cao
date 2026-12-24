@@ -1,0 +1,75 @@
+{
+ "new_features": {
+  "clip": {
+   "UTIL_1": [
+    -0.00047696634615384615,
+    1.2318826249999975
+   ],
+   "UTIL_MEAN6": [
+    0.0,
+    1.0421346249999988
+   ],
+   "BILL_SLOPE": [
+    -0.1190543542857143,
+    0.22718819642857074
+   ]
+  },
+  "mean": {
+   "UTIL_1": 0.41757635956807715,
+   "UTIL_MEAN6": 0.37074142599960763,
+   "PAY_RATIO_1": 0.4056491357324688,
+   "N_LATE": 0.8368888888888889,
+   "MAX_LATE": 0.6885555555555556,
+   "BILL_SLOPE": 0.02201366983499218
+  },
+  "std": {
+   "UTIL_1": 0.3940920549964064,
+   "UTIL_MEAN6": 0.3445656141889728,
+   "PAY_RATIO_1": 0.4405024130275584,
+   "N_LATE": 1.5513991136637093,
+   "MAX_LATE": 1.0723816289104784,
+   "BILL_SLOPE": 0.058778957188749155
+  }
+ },
+ "pca_k": {
+  "BILL_AMT": 4,
+  "PAY_AMT": 5
+ },
+ "filter_iv": [
+  "LIMIT_BAL",
+  "AGE",
+  "PAY_0",
+  "PAY_2",
+  "PAY_3",
+  "PAY_4",
+  "PAY_5",
+  "PAY_6",
+  "PAY_AMT1",
+  "PAY_AMT2",
+  "PAY_AMT3",
+  "PAY_AMT4",
+  "PAY_AMT5",
+  "PAY_AMT6",
+  "EDU_DAI_HOC",
+  "EDU_TRUNG_HOC",
+  "EDU_KHAC",
+  "UTIL_1",
+  "UTIL_MEAN6",
+  "PAY_RATIO_1",
+  "N_LATE",
+  "MAX_LATE",
+  "BILL_SLOPE"
+ ],
+ "sfs": [
+  "N_LATE",
+  "PAY_AMT2",
+  "EDU_KHAC",
+  "MAX_LATE",
+  "LIMIT_BAL",
+  "PAY_AMT1",
+  "PAY_AMT3",
+  "MAR_DOC_THAN",
+  "UTIL_1",
+  "PAY_RATIO_1"
+ ]
+}
