@@ -10,7 +10,7 @@ pip install numpy==2.4.1 pandas==3.0.1 scipy==1.17.0 scikit-learn==1.8.0 matplot
 
 ## Chạy
 
-Chạy lần lượt trong thư mục này (PowerShell):
+Chạy lần lượt trong thư mục `src/` (PowerShell):
 
 ```
 $env:PYTHONIOENCODING="utf-8"
@@ -27,7 +27,7 @@ Chạy hết mất khoảng 7 phút. Mỗi tệp in ra số liệu của chươn
 | `mlp.py` | Chương 5 |
 | `evaluate.py` | Chương 6 |
 
-Kết quả trung gian lưu ở `data/`, hình lưu ở `hinh/`.
+Kết quả trung gian lưu ở `src/data/`, hình lưu ở `src/hinh/`.
 
 ## Dữ liệu
 
