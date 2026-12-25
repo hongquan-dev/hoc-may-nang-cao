@@ -6,8 +6,8 @@ import numpy as np
 import pandas as pd
 from sklearn.model_selection import train_test_split
 
-G = 5
-SEED = 2026 + G                                         # = 2031
+G = 12
+SEED = 2026 + G                                         # = 2038
 DATA = Path(__file__).parent / "data"
 
 PAYST = ["PAY_0", "PAY_2", "PAY_3", "PAY_4", "PAY_5", "PAY_6"]
