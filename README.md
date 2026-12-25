@@ -1,4 +1,4 @@
-# Dự báo vỡ nợ và chấm điểm tín dụng – Đề 2 (G = 5, SEED = 2031)
+# Dự báo vỡ nợ và chấm điểm tín dụng – Đề 2 (G = 12, SEED = 2038)
 
 ## Cài đặt
 

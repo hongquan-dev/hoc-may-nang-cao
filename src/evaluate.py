@@ -180,7 +180,7 @@ w1, b1 = train_logreg(X1["train"], ytr)                 # mô hình cơ sở: lo
 p_mlp = sigmoid(mlp_forward(X["test"])[0])
 PRED = {"Đoán lớp đông nhất": np.full(len(yt), ytr.mean()), "Logistic (i)": sigmoid(X1["test"] @ w1 + b1),
         "Pocket (ii)": np.hstack([X["test"], np.ones((len(yt), 1))]) @ w_pk, "Logistic (ii)": sigmoid(X["test"] @ w_lr + b_lr),
-        "Thẻ điểm WoE": sigmoid(z_te), "MLP 32–16": p_mlp}
+        "Thẻ điểm WoE": sigmoid(z_te), "MLP 64–32": p_mlp}
 rng = np.random.RandomState(SEED)
 BOOT = [rng.randint(0, len(yt), len(yt)) for _ in range(1000)]          # 1.000 mẫu bootstrap của tập kiểm tra
 AUCB = {}
@@ -190,12 +190,12 @@ for k, s in PRED.items():
     lo, hi = np.percentile(AUCB[k], [2.5, 97.5])
     prob = "—" if k == "Pocket (ii)" else f"{logloss(yt, s):.4f} | Brier {brier(yt, s):.4f}"   # Pocket không cho xác suất
     print(f"6.1 {k:18} AUC {a:.4f} [{lo:.4f}; {hi:.4f}] | Gini {2 * a - 1:.4f} | KS {ks(yt, s) if a > 0.5 else 0:.4f} | log-loss {prob}")
-for a_, b_ in [("Logistic (ii)", "Logistic (i)"), ("MLP 32–16", "Logistic (ii)"), ("MLP 32–16", "Thẻ điểm WoE")]:
+for a_, b_ in [("Logistic (ii)", "Logistic (i)"), ("MLP 64–32", "Logistic (ii)"), ("MLP 64–32", "Thẻ điểm WoE")]:
     lo, hi = np.percentile(AUCB[a_] - AUCB[b_], [2.5, 97.5])            # bootstrap ghép cặp: cùng mẫu cho hai mô hình
     print(f"    {a_} − {b_}: {auc(yt, PRED[a_]) - auc(yt, PRED[b_]):+.4f} [{lo:+.4f}; {hi:+.4f}]")
 
 # =========================================================== 6.3 Độ chính xác của PD – SSM (R2, Bảng 6.4, Hình 6.1)
-CAL = [("Logistic (ii)", BLUE), ("Thẻ điểm WoE", GREEN), ("MLP 32–16", ORANGE)]
+CAL = [("Logistic (ii)", BLUE), ("Thẻ điểm WoE", GREEN), ("MLP 64–32", ORANGE)]
 
 
 def ssm(yy, p, n=50):                                   # (6.4): PD "thực" = trung bình nhãn của 2n + 1 khách lân cận
@@ -239,7 +239,7 @@ plt.close(fig)
 
 # =========================================================== 6.4 Chính sách can thiệp theo chi phí (R3, Bảng 6.5, Hình 6.2)
 VAL = {"Logistic (ii)": sigmoid(X["val"] @ w_lr + b_lr), "Thẻ điểm WoE": sigmoid(Wm["val"] @ w_sc + b_sc),
-       "MLP 32–16": sigmoid(mlp_forward(X["val"])[0])}
+       "MLP 64–32": sigmoid(mlp_forward(X["val"])[0])}
 grid = np.round(np.arange(0.02, 0.81, 0.005), 3)
 print(f"6.4 không can thiệp ai {C_FN * yt.mean():.3f} | can thiệp tất cả {C_FP * (1 - yt.mean()):.3f} (đơn vị/khách)")
 TAU = {}
@@ -253,7 +253,7 @@ fig, ax = plt.subplots(figsize=(5.6, 3.3))
 for (k, col), lab in zip(CAL, ["Logistic (ii)", "Thẻ điểm", "MLP"]):
     fm = np.array([flag_miss(yt, PRED[k], t) for t in np.quantile(PRED[k], np.linspace(0, 1, 400))])
     ax.plot(100 * fm[:, 0], 100 * fm[:, 1], color=col, lw=1.8, label=lab)
-for t, mk, nm in [(TAU_STAR, "o", "τ* = 1/6"), (TAU["MLP 32–16"], "s", "τ kiểm định")]:
+for t, mk, nm in [(TAU_STAR, "o", "τ* = 1/6"), (TAU["MLP 64–32"], "s", "τ kiểm định")]:
     f, m = flag_miss(yt, p_mlp, t)
     ax.plot(100 * f, 100 * m, mk, color=TEXT, ms=6, label="MLP tại " + nm)
 ax.set(xlabel="Tỉ lệ khách hàng bị can thiệp (%)", ylabel="Tỉ lệ vỡ nợ bị bỏ sót (%)", xlim=(0, 100), ylim=(0, 100))
@@ -284,7 +284,7 @@ dlt = np.array([auc(yt[i], FAIR["có"][i]) - auc(yt[i], FAIR["không"][i]) for i
 print(f"    chênh AUC (có − không): {dlt.mean():+.4f} [{np.percentile(dlt, 2.5):+.4f}; {np.percentile(dlt, 97.5):+.4f}]")
 
 # =========================================================== 6.6 Phân tích lỗi của MLP tại τᵥ (Bảng 6.8)
-flag = p_mlp >= TAU["MLP 32–16"]
+flag = p_mlp >= TAU["MLP 64–32"]
 FN, FP = np.where((~flag) & (yt == 1))[0], np.where(flag & (yt == 0))[0]
 d = dfw["test"]
 print(f"6.6 FN {len(FN)} | FP {len(FP)}")
